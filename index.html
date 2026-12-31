@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuestro museo 2026</title>
+<meta name="claude:search" content="Museo virtual de recuerdos de pareja. Una puerta con candado y cuenta regresiva se abre a una galería sobria con fotos enmarcadas, un estante para recorrerlas y una carta. Colores inspirados en La noche estrellada.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Inter:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f1ebdd;--mute:#b9b7ac;--brass:#c3a468;--night:#141f33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#2a2517}
+body{min-height:100vh;color:var(--ink);font:400 14px/1.55 Inter,system-ui,sans-serif;text-align:center;background:linear-gradient(170deg,#46606a 0,#1d2c44 28%,#141f33 55%,#4a3c20 100%)}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:300;line-height:1.1}
+button{font:inherit;cursor:pointer;color:inherit}
+[hidden]{display:none!important}
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+.art g{stroke:#d9c58f;stroke-width:1.3;opacity:.13;stroke-linecap:round}
+.art .moon{fill:#d9c58f;opacity:.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gate{position:fixed;inset:0;z-index:2;overflow:hidden;perspective:1200px;background:radial-gradient(circle,#f7ecd0,#a98a4c 55%,#2a2010);transition:opacity 1s}
+#gate.gone{opacity:0;pointer-events:none}
+.leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:linear-gradient(170deg,#2b4250,#17233a 45%,#101a2c);transition:transform 2.2s cubic-bezier(.6,0,.3,1),filter 2.2s}
+.leaf.l{left:0;transform-origin:left;border-right:1px solid #060a12}
+.leaf.r{right:0;transform-origin:right;border-left:1px solid #060a12}
+.leaf .art{width:200%}
+.leaf.r .art{left:-100%}
+.leaf::before,.leaf::after{content:'';position:absolute;left:18px;right:18px;border:1px solid #c3a46866;box-shadow:0 0 0 5px #0000,0 0 0 6px #c3a46833,inset 0 8px 24px #0005}
+.leaf::before{top:22px;height:56%}
+.leaf::after{bottom:22px;height:33%}
+.knob{position:absolute;top:66%;width:6px;height:70px;margin-top:-35px;border-radius:6px;background:linear-gradient(90deg,#7d6432,#ecd9a4,#8d713a);box-shadow:0 6px 12px #0008}
+.l .knob{right:10px}.r .knob{left:10px}
+.enter .leaf{filter:brightness(.6)}
+.enter .l{transform:rotateY(-103deg)}
+.enter .r{transform:rotateY(103deg)}
+.front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:54px 24px 34px;transition:opacity .5s}
+.enter .front{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.front h1{font-size:38px;text-shadow:0 2px 12px #000a}
+.front h1 small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.34em;color:var(--brass);margin-top:10px}
+.center{position:relative;width:100%;height:170px;display:flex;align-items:center;justify-content:center}
+#lock{position:absolute;width:128px;background:none;border:0;filter:drop-shadow(0 14px 18px #000a);transition:transform 1s ease-in,opacity 1s}
+#shackle{transition:transform .5s;transform-origin:72px 52px}
+.open #shackle{transform:translateY(-14px) rotate(26deg)}
+.fall #lock{transform:translateY(380px) rotate(28deg);opacity:0;pointer-events:none}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.pill{background:var(--ink);color:#1a1a14;border:0;border-radius:40px;padding:16px 34px;font-weight:500;font-size:15px;box-shadow:0 0 0 1px #c3a468,0 0 0 7px #f1ebdd1f,0 14px 30px #0009}
+.foot{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center}
+.barrier{width:100%;height:80px;overflow:visible;transition:opacity .8s .8s}
+#rope{transition:transform 1s ease-in,opacity 1s;transform-origin:20px 14px}
+.fall #rope{transform:rotate(16deg) translateY(24px);opacity:0}
+.fall .barrier{opacity:0}
+#count{font:300 46px Newsreader,Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#note{color:var(--mute);font-size:12px}
+#skip{position:fixed;right:16px;bottom:16px;z-index:4;background:none;border:0;text-decoration:underline}
+</style>
+<div id="gate">
+  <div class="leaf l"><svg class="art" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice"><g><polyline points="168,230 170,231 172,233 174,235 175,237 176,239 177,241 177,244 177,247 177,250 176,252 174,255 172,258 169,261 166,264 163,266 159,268 154,270 149,272 144,273 138,274 132,275 126,275 119,275 113,274 106,273 100,271 93,269 87,266 81,263 75,259 70,255 65,250 61,245 57,240 54,234 52,228 50,221 49,215 49,208 50,201 52,194 55,187 59,180 64,174 69,167 76,161 84,155 92,150 101,145 111,141 121,137 133,134 144,132 157,130 169,129 182,129 195,130 207,132 220,135"/><polyline points="156,242 155,244 153,246 151,248 149,249 146,251 143,252 140,253 136,254 132,254 128,255 124,254 120,254 115,253 111,252 106,250 102,248 98,245 94,242 91,239 88,236 85,232 83,227 81,223 80,218 80,213 80,208 81,203 83,198 85,193 88,188 92,183 97,178 102,174 108,169 115,165 122,162 130,159 139,156 148,154 157,153 167,152 177,152 187,152 198,154 208,155 218,158 228,161 238,165 247,170 256,176 264,182 271,188 278,196 284,204 289,212 293,221 296,230 297,239 298,249"/><polyline points="135,238 133,237 130,237 127,236 124,235 121,234 119,232 116,230 114,228 112,225 111,223 110,220 109,217 109,213 109,210 110,206 112,203 114,199 116,196 120,192 123,189 128,186 133,183 138,181 144,179 150,177 157,175 164,174 171,174 179,174 187,175 194,176 202,178 210,180 217,183 225,186 231,190 238,195 244,200 249,205 254,211 258,218 262,224 264,232 266,239 266,247 266,254 265,262 262,270 259,278 254,286 249,293 242,300 235,307 226,314 217,319 206,325 195,330 184,334 171,337"/><polyline points="135,222 135,220 134,218 134,216 135,214 136,212 137,209 139,207 142,205 144,203 148,201 151,199 155,198 160,197 164,196 169,196 174,195 180,196 185,196 190,198 196,199 201,201 206,204 211,207 216,210 220,214 224,218 228,222 231,227 233,233 234,238 235,244 235,249 235,255 233,261 231,267 228,273 224,279 219,285 213,290 207,296 200,300 192,305 183,309 174,312 164,315 154,317 143,319 132,319 120,319 109,319 97,317 86,315 74,312 63,308 52,303 42,298 33,292 23,285 15,277"/><polyline points="156,218 158,217 161,216 164,215 167,215 170,215 173,215 177,216 181,216 184,218 188,219 191,221 194,224 197,226 199,229 201,232 203,236 204,240 205,244 205,248 205,252 204,256 202,261 200,265 197,269 193,273 189,277 184,281 178,284 172,287 166,290 158,293 151,295 143,296 134,297 126,297 117,297 108,296 99,294 90,292 81,289 72,286 64,282 56,277 49,272 42,266 36,259 31,252 26,245 23,237 20,229 19,221 18,212 18,204 20,195 23,186 27,177 32,169 38,160 46,152"/><polyline points="311,370 313,369 314,368 315,367 316,366 317,364 317,363 317,361 317,359 317,358 316,356 315,354 314,352 312,350 310,349 308,347 305,346 303,345 299,343 296,343 292,342 289,342 285,341 281,342 276,342 272,343 268,344 264,345 260,347 256,349 253,351 249,354 246,357 243,360 241,364 239,368 238,371 237,375 236,380 236,384 237,388 238,393 240,397 242,401 245,406 249,410 253,414 258,417 263,421 269,424 275,426 282,429 289,431 296,432 304,433 312,434 320,434 328,433 336,432 345,430"/><polyline points="304,362 303,361 302,360 301,359 299,358 298,357 296,356 294,355 291,355 289,355 286,354 284,355 281,355 278,356 275,356 272,357 270,359 267,360 265,362 263,364 261,367 259,369 257,372 256,374 256,377 256,381 256,384 256,387 257,390 259,393 261,397 263,400 266,403 270,406 274,408 278,411 283,413 288,415 293,417 299,418 305,419 311,419 317,420 324,419 330,418 337,417 343,416 349,413 356,411 361,408 367,404 372,401 377,396 381,392 385,387 388,381 390,376 392,370 393,364 394,358"/><polyline points="291,365 289,365 287,366 285,366 284,367 282,368 280,369 279,370 277,371 276,373 275,375 275,376 274,379 274,381 274,383 275,385 276,387 277,390 279,392 281,394 283,396 286,398 289,400 292,401 296,403 300,404 304,405 309,405 314,405 318,405 323,405 328,404 333,403 338,402 343,400 347,398 352,395 356,392 360,389 363,386 366,382 369,378 371,373 372,369 373,364 374,359 374,355 373,350 371,345 369,340 366,335 363,330 358,326 354,321 348,317 342,313 336,310 329,307 321,304 313,302"/><polyline points="291,375 290,376 290,377 290,379 291,380 291,382 292,383 293,385 295,386 296,387 298,388 301,389 303,390 306,391 309,392 312,392 315,392 319,392 322,391 326,391 329,390 332,388 336,387 339,385 342,383 345,380 347,378 349,375 351,372 352,368 353,365 354,361 354,358 354,354 353,350 351,346 349,342 347,339 344,335 340,332 336,328 332,325 326,323 321,320 315,318 309,316 302,315 295,314 288,313 281,313 274,314 267,315 259,316 252,318 245,321 238,324 232,327 226,331 220,335 215,340"/><polyline points="304,378 305,378 307,379 309,379 311,380 313,380 315,380 317,379 319,379 322,378 324,377 326,376 328,374 330,372 331,371 333,368 334,366 334,364 335,361 335,359 335,356 334,353 333,351 332,348 330,345 327,343 325,340 322,338 318,336 314,334 310,332 305,330 300,329 295,328 290,328 284,328 279,328 273,328 267,329 262,331 256,332 251,335 246,337 241,340 236,344 232,347 228,351 225,356 222,360 219,365 218,370 217,376 216,381 217,387 218,392 220,398 222,403 225,409 229,414 234,419"/><path d="M-20 60C80 10 190 105 420 35"/><path d="M-20 95C80 45 190 140 420 70"/><path d="M-20 470C80 420 190 515 420 445"/><path d="M-20 505C80 455 190 550 420 480"/><path d="M-20 540C80 490 190 585 420 515"/><path d="M-20 575C80 525 190 620 420 550"/></g><path class="moon" d="M338 58a26 26 0 1 0 14 42a21 21 0 1 1-14-42z"/></svg><span class="knob"></span></div>
+  <div class="leaf r"><svg class="art" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice"><g><polyline points="168,230 170,231 172,233 174,235 175,237 176,239 177,241 177,244 177,247 177,250 176,252 174,255 172,258 169,261 166,264 163,266 159,268 154,270 149,272 144,273 138,274 132,275 126,275 119,275 113,274 106,273 100,271 93,269 87,266 81,263 75,259 70,255 65,250 61,245 57,240 54,234 52,228 50,221 49,215 49,208 50,201 52,194 55,187 59,180 64,174 69,167 76,161 84,155 92,150 101,145 111,141 121,137 133,134 144,132 157,130 169,129 182,129 195,130 207,132 220,135"/><polyline points="156,242 155,244 153,246 151,248 149,249 146,251 143,252 140,253 136,254 132,254 128,255 124,254 120,254 115,253 111,252 106,250 102,248 98,245 94,242 91,239 88,236 85,232 83,227 81,223 80,218 80,213 80,208 81,203 83,198 85,193 88,188 92,183 97,178 102,174 108,169 115,165 122,162 130,159 139,156 148,154 157,153 167,152 177,152 187,152 198,154 208,155 218,158 228,161 238,165 247,170 256,176 264,182 271,188 278,196 284,204 289,212 293,221 296,230 297,239 298,249"/><polyline points="135,238 133,237 130,237 127,236 124,235 121,234 119,232 116,230 114,228 112,225 111,223 110,220 109,217 109,213 109,210 110,206 112,203 114,199 116,196 120,192 123,189 128,186 133,183 138,181 144,179 150,177 157,175 164,174 171,174 179,174 187,175 194,176 202,178 210,180 217,183 225,186 231,190 238,195 244,200 249,205 254,211 258,218 262,224 264,232 266,239 266,247 266,254 265,262 262,270 259,278 254,286 249,293 242,300 235,307 226,314 217,319 206,325 195,330 184,334 171,337"/><polyline points="135,222 135,220 134,218 134,216 135,214 136,212 137,209 139,207 142,205 144,203 148,201 151,199 155,198 160,197 164,196 169,196 174,195 180,196 185,196 190,198 196,199 201,201 206,204 211,207 216,210 220,214 224,218 228,222 231,227 233,233 234,238 235,244 235,249 235,255 233,261 231,267 228,273 224,279 219,285 213,290 207,296 200,300 192,305 183,309 174,312 164,315 154,317 143,319 132,319 120,319 109,319 97,317 86,315 74,312 63,308 52,303 42,298 33,292 23,285 15,277"/><polyline points="156,218 158,217 161,216 164,215 167,215 170,215 173,215 177,216 181,216 184,218 188,219 191,221 194,224 197,226 199,229 201,232 203,236 204,240 205,244 205,248 205,252 204,256 202,261 200,265 197,269 193,273 189,277 184,281 178,284 172,287 166,290 158,293 151,295 143,296 134,297 126,297 117,297 108,296 99,294 90,292 81,289 72,286 64,282 56,277 49,272 42,266 36,259 31,252 26,245 23,237 20,229 19,221 18,212 18,204 20,195 23,186 27,177 32,169 38,160 46,152"/><polyline points="311,370 313,369 314,368 315,367 316,366 317,364 317,363 317,361 317,359 317,358 316,356 315,354 314,352 312,350 310,349 308,347 305,346 303,345 299,343 296,343 292,342 289,342 285,341 281,342 276,342 272,343 268,344 264,345 260,347 256,349 253,351 249,354 246,357 243,360 241,364 239,368 238,371 237,375 236,380 236,384 237,388 238,393 240,397 242,401 245,406 249,410 253,414 258,417 263,421 269,424 275,426 282,429 289,431 296,432 304,433 312,434 320,434 328,433 336,432 345,430"/><polyline points="304,362 303,361 302,360 301,359 299,358 298,357 296,356 294,355 291,355 289,355 286,354 284,355 281,355 278,356 275,356 272,357 270,359 267,360 265,362 263,364 261,367 259,369 257,372 256,374 256,377 256,381 256,384 256,387 257,390 259,393 261,397 263,400 266,403 270,406 274,408 278,411 283,413 288,415 293,417 299,418 305,419 311,419 317,420 324,419 330,418 337,417 343,416 349,413 356,411 361,408 367,404 372,401 377,396 381,392 385,387 388,381 390,376 392,370 393,364 394,358"/><polyline points="291,365 289,365 287,366 285,366 284,367 282,368 280,369 279,370 277,371 276,373 275,375 275,376 274,379 274,381 274,383 275,385 276,387 277,390 279,392 281,394 283,396 286,398 289,400 292,401 296,403 300,404 304,405 309,405 314,405 318,405 323,405 328,404 333,403 338,402 343,400 347,398 352,395 356,392 360,389 363,386 366,382 369,378 371,373 372,369 373,364 374,359 374,355 373,350 371,345 369,340 366,335 363,330 358,326 354,321 348,317 342,313 336,310 329,307 321,304 313,302"/><polyline points="291,375 290,376 290,377 290,379 291,380 291,382 292,383 293,385 295,386 296,387 298,388 301,389 303,390 306,391 309,392 312,392 315,392 319,392 322,391 326,391 329,390 332,388 336,387 339,385 342,383 345,380 347,378 349,375 351,372 352,368 353,365 354,361 354,358 354,354 353,350 351,346 349,342 347,339 344,335 340,332 336,328 332,325 326,323 321,320 315,318 309,316 302,315 295,314 288,313 281,313 274,314 267,315 259,316 252,318 245,321 238,324 232,327 226,331 220,335 215,340"/><polyline points="304,378 305,378 307,379 309,379 311,380 313,380 315,380 317,379 319,379 322,378 324,377 326,376 328,374 330,372 331,371 333,368 334,366 334,364 335,361 335,359 335,356 334,353 333,351 332,348 330,345 327,343 325,340 322,338 318,336 314,334 310,332 305,330 300,329 295,328 290,328 284,328 279,328 273,328 267,329 262,331 256,332 251,335 246,337 241,340 236,344 232,347 228,351 225,356 222,360 219,365 218,370 217,376 216,381 217,387 218,392 220,398 222,403 225,409 229,414 234,419"/><path d="M-20 60C80 10 190 105 420 35"/><path d="M-20 95C80 45 190 140 420 70"/><path d="M-20 470C80 420 190 515 420 445"/><path d="M-20 505C80 455 190 550 420 480"/><path d="M-20 540C80 490 190 585 420 515"/><path d="M-20 575C80 525 190 620 420 550"/></g><path class="moon" d="M338 58a26 26 0 1 0 14 42a21 21 0 1 1-14-42z"/></svg><span class="knob"></span></div>
+  <div class="front">
+    <h1>Nuestro museo<small>2026</small></h1>
+    <div class="center">
+      <button id="lock" aria-label="Candado"><svg viewBox="0 0 100 120" width="100%">
+        <path id="shackle" d="M28 56V36a22 22 0 0 1 44 0v20" fill="none" stroke="#d8cfb8" stroke-width="7" stroke-linecap="round"/>
+        <rect x="14" y="52" width="72" height="62" rx="12" fill="#c3a468"/>
+        <rect x="20" y="58" width="60" height="50" rx="8" fill="none" stroke="#6f5828" stroke-width="1.5"/>
+        <path d="M50 96C40 88 35 83 35 77C35 69 46 68 50 75C54 68 65 69 65 77C65 83 60 88 50 96Z" fill="#17233a"/></svg></button>
+      <button id="enterBtn" class="pill" hidden>Ya puedes pasar, Nanys</button>
+    </div>
+    <div class="foot">
+      <svg class="barrier" viewBox="0 0 320 80">
+        <path id="rope" d="M20 14Q160 82 300 14" fill="none" stroke="#7c2433" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#c3a468"><rect x="18" y="12" width="4" height="62"/><circle cx="20" cy="11" r="6"/><ellipse cx="20" cy="75" rx="15" ry="3.5"/><rect x="298" y="12" width="4" height="62"/><circle cx="300" cy="11" r="6"/><ellipse cx="300" cy="75" rx="15" ry="3.5"/></g>
+      </svg>
+      <div id="wait"><div id="count">--:--:--</div><p id="note">Inauguración: 1 de enero, 00:00</p></div>
+    </div>
+  </div>
+</div>
+<button id="skip" hidden>Saltar</button>
+
+<style>
+#museum{position:relative}
+#museum>.art{position:fixed}
+#museum section{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px}
+#museum h2{font-size:36px}
+.ticket{display:flex;width:min(340px,92vw);margin:26px 0;color:#14265a;rotate:-3deg;filter:drop-shadow(0 14px 18px #0009)}
+.ticket>div{background:#f6ead2;padding:18px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+.ticket .main{flex:1;border-radius:10px 0 0 10px;-webkit-mask:radial-gradient(circle 11px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket .main::before{content:'';position:absolute;inset:8px;border:2px solid #c8862a;border-radius:6px}
+.ticket .stub{width:92px;border-left:3px dashed #14265a;border-radius:0 10px 10px 0;background:#f2c230;-webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket small{font-size:9px;letter-spacing:.2em}
+.ticket strong{font:600 40px/1 Fraunces,serif}
+.ticket em{font:italic 15px Fraunces,serif}
+.ticket span{font-size:11px;border-top:1px solid #14265a;padding-top:6px}
+.ticket b{font-size:11px;letter-spacing:.08em}
+.bars{width:60px;height:46px;background:repeating-linear-gradient(90deg,#14265a 0 2px,#0000 2px 4px,#14265a 4px 8px,#0000 8px 10px)}
+#museum .sala{height:100vh;height:100svh;min-height:560px;padding:18px 0 16px;justify-content:space-between}
+.wall{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 75% 60% at 50% 40%,#f3dfae40,transparent 70%);touch-action:pan-y}
+.frame{line-height:0;padding:9px;background:linear-gradient(135deg,#f0dca6,#8c6d31 30%,#d9bd7c 55%,#6f5424 80%,#cfae69);box-shadow:0 30px 50px #000a,0 6px 12px #0007;transition:opacity .25s}
+.frame div{padding:5px;background:#17130b;box-shadow:inset 0 0 0 1px #c3a468}
+#big{display:block;max-width:calc(100vw - 72px);max-height:calc(100vh - 290px);max-height:calc(100svh - 290px)}
+.nav{display:flex;align-items:center;gap:26px;margin:12px 0}
+.nav button{width:42px;height:42px;border-radius:50%;background:#f1ebdd14;border:1px solid #f1ebdd33;font-size:18px}
+#num{font:300 18px Newsreader,Georgia,serif;min-width:64px}
+#shelf{position:relative;width:100%;display:flex;gap:6px;overflow-x:auto;padding:12px 45% 8px;scrollbar-width:none;flex:none}
+.spine{flex:none;width:24px;height:92px;border:0;padding:0;background:#0006;border-radius:2px;overflow:hidden;opacity:.55;transition:.35s}
+.spine img{width:100%;height:100%;object-fit:cover;display:block}
+.spine.on{width:58px;opacity:1;transform:translateY(-8px);box-shadow:0 0 0 1px var(--brass),0 10px 18px #000a}
+.toLetter{background:none;border:0;border-bottom:1px solid var(--brass);font:italic 300 17px Newsreader,Georgia,serif;margin-top:8px}
+.paper{max-width:430px;background:#efe8d6;color:#1c2233;border-radius:4px;padding:38px 28px;text-align:left;box-shadow:0 30px 60px #000a}
+.paper h2{margin-bottom:22px;text-align:center}
+.paper p{font:300 19px/1.6 Newsreader,Georgia,serif;margin-bottom:16px}
+#again{margin-top:30px;background:none;border:1px solid #f1ebdd55;border-radius:30px;padding:11px 22px}
+</style>
+<main id="museum" hidden>
+  <svg class="art" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice"><g><polyline points="168,230 170,231 172,233 174,235 175,237 176,239 177,241 177,244 177,247 177,250 176,252 174,255 172,258 169,261 166,264 163,266 159,268 154,270 149,272 144,273 138,274 132,275 126,275 119,275 113,274 106,273 100,271 93,269 87,266 81,263 75,259 70,255 65,250 61,245 57,240 54,234 52,228 50,221 49,215 49,208 50,201 52,194 55,187 59,180 64,174 69,167 76,161 84,155 92,150 101,145 111,141 121,137 133,134 144,132 157,130 169,129 182,129 195,130 207,132 220,135"/><polyline points="156,242 155,244 153,246 151,248 149,249 146,251 143,252 140,253 136,254 132,254 128,255 124,254 120,254 115,253 111,252 106,250 102,248 98,245 94,242 91,239 88,236 85,232 83,227 81,223 80,218 80,213 80,208 81,203 83,198 85,193 88,188 92,183 97,178 102,174 108,169 115,165 122,162 130,159 139,156 148,154 157,153 167,152 177,152 187,152 198,154 208,155 218,158 228,161 238,165 247,170 256,176 264,182 271,188 278,196 284,204 289,212 293,221 296,230 297,239 298,249"/><polyline points="135,238 133,237 130,237 127,236 124,235 121,234 119,232 116,230 114,228 112,225 111,223 110,220 109,217 109,213 109,210 110,206 112,203 114,199 116,196 120,192 123,189 128,186 133,183 138,181 144,179 150,177 157,175 164,174 171,174 179,174 187,175 194,176 202,178 210,180 217,183 225,186 231,190 238,195 244,200 249,205 254,211 258,218 262,224 264,232 266,239 266,247 266,254 265,262 262,270 259,278 254,286 249,293 242,300 235,307 226,314 217,319 206,325 195,330 184,334 171,337"/><polyline points="135,222 135,220 134,218 134,216 135,214 136,212 137,209 139,207 142,205 144,203 148,201 151,199 155,198 160,197 164,196 169,196 174,195 180,196 185,196 190,198 196,199 201,201 206,204 211,207 216,210 220,214 224,218 228,222 231,227 233,233 234,238 235,244 235,249 235,255 233,261 231,267 228,273 224,279 219,285 213,290 207,296 200,300 192,305 183,309 174,312 164,315 154,317 143,319 132,319 120,319 109,319 97,317 86,315 74,312 63,308 52,303 42,298 33,292 23,285 15,277"/><polyline points="156,218 158,217 161,216 164,215 167,215 170,215 173,215 177,216 181,216 184,218 188,219 191,221 194,224 197,226 199,229 201,232 203,236 204,240 205,244 205,248 205,252 204,256 202,261 200,265 197,269 193,273 189,277 184,281 178,284 172,287 166,290 158,293 151,295 143,296 134,297 126,297 117,297 108,296 99,294 90,292 81,289 72,286 64,282 56,277 49,272 42,266 36,259 31,252 26,245 23,237 20,229 19,221 18,212 18,204 20,195 23,186 27,177 32,169 38,160 46,152"/><polyline points="311,370 313,369 314,368 315,367 316,366 317,364 317,363 317,361 317,359 317,358 316,356 315,354 314,352 312,350 310,349 308,347 305,346 303,345 299,343 296,343 292,342 289,342 285,341 281,342 276,342 272,343 268,344 264,345 260,347 256,349 253,351 249,354 246,357 243,360 241,364 239,368 238,371 237,375 236,380 236,384 237,388 238,393 240,397 242,401 245,406 249,410 253,414 258,417 263,421 269,424 275,426 282,429 289,431 296,432 304,433 312,434 320,434 328,433 336,432 345,430"/><polyline points="304,362 303,361 302,360 301,359 299,358 298,357 296,356 294,355 291,355 289,355 286,354 284,355 281,355 278,356 275,356 272,357 270,359 267,360 265,362 263,364 261,367 259,369 257,372 256,374 256,377 256,381 256,384 256,387 257,390 259,393 261,397 263,400 266,403 270,406 274,408 278,411 283,413 288,415 293,417 299,418 305,419 311,419 317,420 324,419 330,418 337,417 343,416 349,413 356,411 361,408 367,404 372,401 377,396 381,392 385,387 388,381 390,376 392,370 393,364 394,358"/><polyline points="291,365 289,365 287,366 285,366 284,367 282,368 280,369 279,370 277,371 276,373 275,375 275,376 274,379 274,381 274,383 275,385 276,387 277,390 279,392 281,394 283,396 286,398 289,400 292,401 296,403 300,404 304,405 309,405 314,405 318,405 323,405 328,404 333,403 338,402 343,400 347,398 352,395 356,392 360,389 363,386 366,382 369,378 371,373 372,369 373,364 374,359 374,355 373,350 371,345 369,340 366,335 363,330 358,326 354,321 348,317 342,313 336,310 329,307 321,304 313,302"/><polyline points="291,375 290,376 290,377 290,379 291,380 291,382 292,383 293,385 295,386 296,387 298,388 301,389 303,390 306,391 309,392 312,392 315,392 319,392 322,391 326,391 329,390 332,388 336,387 339,385 342,383 345,380 347,378 349,375 351,372 352,368 353,365 354,361 354,358 354,354 353,350 351,346 349,342 347,339 344,335 340,332 336,328 332,325 326,323 321,320 315,318 309,316 302,315 295,314 288,313 281,313 274,314 267,315 259,316 252,318 245,321 238,324 232,327 226,331 220,335 215,340"/><polyline points="304,378 305,378 307,379 309,379 311,380 313,380 315,380 317,379 319,379 322,378 324,377 326,376 328,374 330,372 331,371 333,368 334,366 334,364 335,361 335,359 335,356 334,353 333,351 332,348 330,345 327,343 325,340 322,338 318,336 314,334 310,332 305,330 300,329 295,328 290,328 284,328 279,328 273,328 267,329 262,331 256,332 251,335 246,337 241,340 236,344 232,347 228,351 225,356 222,360 219,365 218,370 217,376 216,381 217,387 218,392 220,398 222,403 225,409 229,414 234,419"/><path d="M-20 60C80 10 190 105 420 35"/><path d="M-20 95C80 45 190 140 420 70"/><path d="M-20 470C80 420 190 515 420 445"/><path d="M-20 505C80 455 190 550 420 480"/><path d="M-20 540C80 490 190 585 420 515"/><path d="M-20 575C80 525 190 620 420 550"/></g><path class="moon" d="M338 58a26 26 0 1 0 14 42a21 21 0 1 1-14-42z"/></svg>
+  <section>
+    <h2>El museo de<br>nuestro 2026</h2>
+    <div class="ticket"><div class="main"><small>MUSEO DE NOSOTROS</small><strong>Nanys</strong><em>Única visitante invitada</em><span>01 · 01 · 2027 &nbsp;|&nbsp; 00:00</span></div><div class="stub"><b>ADMITE UNA</b><div class="bars"></div><small>N.º 001</small></div></div><button class="pill" id="go">Ver las fotos</button>
+  </section>
+  <section class="sala" id="sala">
+    <div class="wall" id="wall"><div class="frame"><div><img id="big" src="img/01.jpg" alt="Recuerdo"></div></div></div>
+    <div class="nav"><button id="prev" aria-label="Anterior">‹</button><span id="num"></span><button id="next" aria-label="Siguiente">›</button></div>
+    <div id="shelf"><button class="spine" aria-label="Foto 1"><img src="img/01.jpg" alt=""></button><button class="spine" aria-label="Foto 2"><img src="img/02.jpg" alt=""></button><button class="spine" aria-label="Foto 3"><img src="img/03.jpg" alt=""></button><button class="spine" aria-label="Foto 4"><img src="img/04.jpg" alt=""></button><button class="spine" aria-label="Foto 5"><img src="img/05.jpg" alt=""></button><button class="spine" aria-label="Foto 6"><img src="img/06.jpg" alt=""></button><button class="spine" aria-label="Foto 7"><img src="img/07.jpg" alt=""></button><button class="spine" aria-label="Foto 8"><img src="img/08.jpg" alt=""></button><button class="spine" aria-label="Foto 9"><img src="img/09.jpg" alt=""></button><button class="spine" aria-label="Foto 10"><img src="img/10.jpg" alt=""></button><button class="spine" aria-label="Foto 11"><img src="img/11.jpg" alt=""></button><button class="spine" aria-label="Foto 12"><img src="img/13.jpg" alt=""></button><button class="spine" aria-label="Foto 13"><img src="img/14.jpg" alt=""></button><button class="spine" aria-label="Foto 14"><img src="img/15.jpg" alt=""></button></div>
+    <button class="toLetter" id="toLetter">Leer la carta</button>
+  </section>
+  <section id="carta"><div class="paper"><h2>Mi Amor</h2>
+<p>Mi monita, mi flaca, mi princesa, a partir de hoy comenzamos un nuevo año juntos, un año el cual espero sea un año de crecimiento juntos, de aprender a amarnos mejor y de salir adelante juntos.</p>
+<p>Aunque tú y yo sabemos las dificultades que este año van a presentar, espero que esto sea un recordatorio de que pase lo que pase, y sin importar qué tan difícil sea, ahí estaré para ti.</p>
+<p>Quiero despedir al 2026 como un gran año juntos, un año que nos enseñó mucho, que nos ayudó a crecer tanto individual como pareja, un año que sin dudarlo 2 veces lo repetiría a tu lado. Y aunque el 2026 fue muy bueno para ambos, espero que este año nuevo a tu lado sea aún mejor.</p>
+<p>Espero que este sea solamente el principio de todas esas metas que tenemos. Ya partimos de la etapa más sencilla, de ahora en adelante la vida va a comenzar a ser más difícil y yo solo espero pasar todas estas adversidades contigo.</p>
+<p>Tú eres mi guía, mi soporte y mi polo a tierra, sin ti yo no sería ni la mitad de quien soy y justo por eso quiero que afrontemos esta nueva etapa juntos, una etapa difícil pero sé que muy bonita si es a tu lado.</p>
+<p>Te amo mi vida<br>Tu cebollita.</p></div><button id="again">Ver la entrada otra vez</button></section>
+</main>
+
+<style>
+/* vidrio líquido: solo en botones */
+.pill,.nav button,.toLetter,#again{color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;background:linear-gradient(145deg,#ffffff47,#ffffff0f 55%,#ffffff24);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid #ffffff5c;box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -2px 4px #ffffff26,0 10px 26px #0006;text-shadow:0 1px 4px #0008}
+.pill{font-weight:700;font-size:16px}
+.toLetter{font-style:normal;font-size:14px;font-weight:500;border-radius:30px;padding:11px 24px}
+</style>
+
+<script>
+const $=id=>document.getElementById(id),gate=$('gate');
+let timers=[],tick,cur=0;
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const spines=[...document.querySelectorAll('.spine')],big=$('big'),shelf=$('shelf');
+function pick(i,smooth=true){
+  cur=(i+spines.length)%spines.length;
+  spines.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  big.src=spines[cur].firstElementChild.getAttribute('src');
+  $('num').textContent=(cur+1)+' / '+spines.length;
+  // centra el lomo activo sin mover la página
+  const left=cur*30+29-shelf.clientWidth/2+shelf.clientWidth*.45;
+  shelf.scrollTo({left,behavior:smooth?'smooth':'auto'});
+}
+spines.forEach((s,i)=>s.onclick=()=>pick(i));
+$('prev').onclick=()=>pick(cur-1);$('next').onclick=()=>pick(cur+1);
+let x0=null;
+$('wall').onpointerdown=e=>x0=e.clientX;
+$('wall').onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)pick(cur+(e.clientX<x0?1:-1));x0=null};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(cur+1);if(e.key==='ArrowLeft')pick(cur-1)});
+const go=id=>$(id).scrollIntoView({behavior:'smooth'});
+$('go').onclick=()=>go('sala');$('toLetter').onclick=()=>go('carta');
+
+function start(){
+  timers.forEach(clearTimeout);clearInterval(tick);
+  gate.className='';gate.hidden=false;$('museum').hidden=true;$('wait').hidden=false;$('enterBtn').hidden=true;$('skip').hidden=true;
+  $('note').textContent='Inauguración: 1 de enero, 00:00';scrollTo(0,0);
+  const end=location.hash==='#ensayo'?Date.now()+8000:Date.parse('2027-01-01T00:00:00-05:00');
+  const paint=()=>{
+    const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+    $('count').textContent=[s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+    if(!s){clearInterval(tick);unlock()}
+  };
+  tick=setInterval(paint,200);paint();
+}
+function unlock(){
+  $('note').textContent='Abriendo…';gate.classList.add('open');
+  later(()=>gate.classList.add('fall'),700);
+  later(()=>{$('wait').hidden=true;$('enterBtn').hidden=false},1700);
+}
+function show(){
+  timers.forEach(clearTimeout);
+  $('museum').hidden=false;$('skip').hidden=true;gate.classList.add('gone');scrollTo(0,0);pick(0,false);
+  later(()=>gate.hidden=true,1000);
+}
+$('enterBtn').onclick=()=>{gate.classList.add('enter');$('skip').hidden=false;later(show,2400)};
+$('skip').onclick=show;
+$('lock').onclick=e=>{
+  if(gate.classList.contains('open'))return;
+  const v=e.currentTarget.firstElementChild;v.classList.remove('shake');void v.getBoundingClientRect();v.classList.add('shake');
+  $('note').textContent='Aún no, curiosa';
+};
+$('again').onclick=start;
+start();
+</script>
+</body>
+</html>
